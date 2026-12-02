@@ -1,0 +1,17 @@
+
+'use client';
+
+import Link from "next/link";
+
+type Props = {
+    id: string;
+};
+
+export default function EditDeleteButtons({ id }: Props) {
+    return (
+        <>
+            <Link href={`/exercises/${id}/edit`} className="button">Edit</Link>
+            <Link href={`/exercises/${id}/delete`} className="deleteButton">Delete</Link>
+        </>
+    );
+}
