@@ -1,7 +1,7 @@
 export interface Appliance {
     _id: string;
     name: string;
-    intensity: string;
-    duration: number;
+    brand: string;
     date: Date;
+    applianceID: string;
 }

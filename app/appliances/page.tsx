@@ -12,9 +12,9 @@ export default async function Appliances() {
                 {appliances.map((appliance) => (
                     <li key={appliance._id} className="card">
                         <h2>{appliance.name}</h2>
-                        <p>Duration: {appliance.duration}</p>
-                        <p>Intensity: {appliance.intensity}</p>
+                        <p>Brand: {appliance.brand}</p>
                         <p>Date: {new Date(appliance.date).toLocaleDateString()}</p>
+                        <p>Serial: {appliance.applianceID}</p>
                     </li>
                 ))}
             </ul>
