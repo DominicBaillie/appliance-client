@@ -2,7 +2,7 @@ import { Appliance } from "@/app/types/appliance";
 
 export default async function Appliances() {
     "use cache";
-    const response: Response = await fetch('http://localhost:4000/api/v1/appliances');
+    const response: Response = await fetch('https://applianceserver.onrender.com/api/v1/appliances/');
     const appliances: Appliance[] = await response.json();
 
     return (
