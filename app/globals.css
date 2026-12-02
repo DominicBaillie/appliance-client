@@ -1,8 +1,8 @@
 @import "tailwindcss";
 
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  --background: #f3c6ec;
+  --foreground: #000000;
 }
 
 @theme inline {
@@ -15,14 +15,14 @@
 @media (prefers-color-scheme: dark) {
   :root {
     --background: #0a0a0a;
-    --foreground: #ededed;
+    --foreground: #dbfcf9;
   }
 }
 
 body {
   background: var(--background);
   color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  font-family:'Lucida Sans', 'Lucida Sans Regular', 'Lucida Grande', 'Lucida Sans Unicode', Geneva, Verdana, sans-serif;
 }
 
 main {
@@ -59,13 +59,13 @@ button {
 }
 
 button:hover {
-  background-color: #1e40af;
+  background-color: #091e66;
   cursor: pointer;
 }
 
 input, textarea {
   border: 1px solid;
-  border-color: grey;
+  border-color: rgb(175, 197, 195);
   width: 450px;
   border-radius: 0.25rem;
 }
@@ -96,6 +96,6 @@ fieldset {
   border-radius: 0.5rem;
   overflow: hidden;
   box-shadow: 0 10px 15px -3px rgba(0,0,0,0.1), 0 4px 6px -4px rgba(0,0,0,0.1);
-  background-color: #ffffff;
+  background-color: #796e6e;
   margin: 1rem;
 }

@@ -1,4 +1,4 @@
-export interface Exercise {
+export interface Appliance {
     _id: string;
     name: string;
     intensity: string;
