@@ -52,7 +52,7 @@ h3 {
   font-size: large;
 }
 
-button {
+.button {
   background-color: #3b82f6;
   color: #ffffff;
   font-weight: 700;
@@ -63,6 +63,10 @@ button {
   padding-right: 1rem;
   border: none;
   margin: 1.2rem;
+}
+a, .deleteButton{
+  color: rgb(233, 58, 105);
+  font-weight: bolder;
 }
 
 button:hover {
