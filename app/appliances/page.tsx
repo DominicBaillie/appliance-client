@@ -13,7 +13,7 @@ export default async function Appliances() {
             <ul>
                 {appliances.map((appliance) => (
                     <li key={appliance.applianceID} className="card">
-                        <Link href={'appliances/${appliance.applianceID'}>
+                        <Link href={`appliances/${appliance.applianceID}`}>
                             <h2>{appliance.name}</h2>
                             <p>Brand: {appliance.brand}</p>
                             <p>Date: {new Date(appliance.date).toLocaleDateString()}</p>
