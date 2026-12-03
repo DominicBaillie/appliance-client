@@ -1,7 +1,7 @@
 'use client';
 
 import { Appliance } from "@/app/types/appliance";
-import { useForm,  Controller } from "react-hook-form";
+import { useForm } from "react-hook-form";
 
 interface FormData {
     name: string;
@@ -20,7 +20,7 @@ export default function EditExerciseForm({ id, appliance }: Props) {
         defaultValues: {
             name: appliance.name,
             brand: appliance.brand,
-            id: appliance.applianceID
+            id: Number(appliance.applianceID)
         }
     });
 
