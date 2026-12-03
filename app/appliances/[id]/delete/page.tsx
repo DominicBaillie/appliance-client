@@ -9,6 +9,7 @@ type Props = {
 };
 
 export default function DeleteExerciseButton({ id }: Props) {
+    const NEXT_PUBLIC_API_DOMAIN = 'https://appliance-client.onrender.com/';
     const router = useRouter();
 
     async function handleDelete() {
