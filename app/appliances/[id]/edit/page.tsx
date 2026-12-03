@@ -9,7 +9,7 @@ type Props = {
 export default async function EditAppliancePage({ params }: { params: { id: string }}) {
     const { id } = await params;
     const apiDomain: string = 'https://applianceserver.onrender.com'
-    const res: Response = await fetch(`${apiDomain}/appliances/${id}`);
+    const res: Response = await fetch(`https://applianceserver.onrender.com/appliances/${id}`);
 
     if (!res.ok) {
         return (<h1>Could not load Appliance</h1>);

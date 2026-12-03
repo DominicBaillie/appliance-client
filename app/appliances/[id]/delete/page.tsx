@@ -17,7 +17,7 @@ export default function DeleteExerciseButton({ id }: Props) {
         }
         const apiDomain: string = 'https://appliance-client.onrender.com'
         try {
-            const res = await fetch(`${apiDomain}/appliances/${id}`, {
+            const res: Response = await fetch(`https://applianceserver.onrender.com/appliances/${id}`, {
                 method: 'DELETE',
                 headers: {
                     'Content-Type': 'application/json'
