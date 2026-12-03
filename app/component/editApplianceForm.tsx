@@ -28,7 +28,7 @@ export default function EditExerciseForm({ id, appliance }: Props) {
             const payload = {
                 name: data.name,
                 brand: data.brand,
-                id: data.id
+                applianceID: data.id
             };
 
             const apiDomain: string = `https://applianceserver.onrender.com/api/v1/appliances/`;
