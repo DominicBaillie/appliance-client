@@ -1,8 +1,5 @@
 import {Appliance} from "@/app/types/appliance";
-
-import EditApplianceForm from "@/app/components/editApplianceForm";
-
-// disable pre-rendering, don't render to browser until fetch complete
+import EditApplianceForm from "@/app/component/editApplianceForm"
 export const instant = false;
 
 type Props = {
@@ -13,9 +10,7 @@ export default async function EditAppliancePage({ params }: { params: { id: stri
     const { id } = await params;
     console.log(`id: `, id);
 
-    // fetch selected Exercise from db using id in url
     const apiDomain = process.env.NEXT_PUBLIC_API_DOMAIN!;
-
     const res: Response = await fetch(`${apiDomain}/appliances/${id}`);
 
     if (!res.ok) {
