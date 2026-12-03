@@ -28,7 +28,7 @@ export default function CreateAppliance() {
                 brand: data.brand,
                 id: data. id
             };
-            const apiDomain: string = 'https://appliance-client.onrender.com';
+            const apiDomain: string = 'https://applianceserver.onrender.com';
             const res: Response = await fetch(`${apiDomain}/exercises`, {
                 method: 'POST',
                 headers: {'Content-Type': 'application/json'},
