@@ -8,8 +8,6 @@ type Props = {
 
 export default async function EditAppliancePage({ params }: { params: { id: string }}) {
     const { id } = await params;
-    console.log(`id: `, id);
-
     const apiDomain = process.env.NEXT_PUBLIC_API_DOMAIN!;
     const res: Response = await fetch(`${apiDomain}/appliances/${id}`);
 
