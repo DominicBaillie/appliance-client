@@ -63,15 +63,15 @@ button {
   padding-right: 1rem;
   border: none;
   margin: 1.2rem;
-  margin-top: 15%;
-  padding-top: 15%;
+  margin-top: 0;
+  padding-top: 0;
 }
-a, .deleteButton{
+a + .deleteButton{
   color: rgb(233, 58, 105);
-  background-color: #796e6e;
+  background-color: #696565;
   font-weight: bolder;
-  margin-top: 15%;
-  padding-top: 15%;
+  margin-top: 0;
+  padding-top: 0;
 }
 
 button:hover {

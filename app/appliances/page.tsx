@@ -16,7 +16,7 @@ export default async function Appliances() {
                         <p>Brand: {appliance.brand}</p>
                         <p>Date: {new Date(appliance.date).toLocaleDateString()}</p>
                         <p>Serial: {appliance._id}</p>
-                        <EditDeleteButtons id={appliance.applianceID} />
+                        <EditDeleteButtons id={appliance._id} />
                     </li>
                 ))}
             </ul>
