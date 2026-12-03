@@ -1,5 +1,6 @@
 import { Appliance } from "@/app/types/appliance";
 import EditDeleteButtons from "../component/editDeleteButtons";
+import Link from "next/link";
 
 export default async function Appliances() {
     "use cache";
@@ -12,11 +13,13 @@ export default async function Appliances() {
             <ul>
                 {appliances.map((appliance) => (
                     <li key={appliance.applianceID} className="card">
-                        <h2>{appliance.name}</h2>
-                        <p>Brand: {appliance.brand}</p>
-                        <p>Date: {new Date(appliance.date).toLocaleDateString()}</p>
-                        <p>Serial: {appliance._id}</p>
-                        <EditDeleteButtons id={appliance._id} />
+                        <Link href={'appliances/${appliance.applianceID'}>
+                            <h2>{appliance.name}</h2>
+                            <p>Brand: {appliance.brand}</p>
+                            <p>Date: {new Date(appliance.date).toLocaleDateString()}</p>
+                            <p>Serial: {appliance._id}</p>
+                        </Link>
+                        <EditDeleteButtons id={appliance.applianceID} />
                     </li>
                 ))}
             </ul>
