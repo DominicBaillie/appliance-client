@@ -27,6 +27,12 @@ body {
 
 main {
   margin: 30px;
+  padding: 10px;
+}
+
+a{
+  margin: 1.1rem;
+  padding: 1.1rem;
 }
 
 h1 {

@@ -8,6 +8,7 @@ export default function Navbar() {
                 <li><Link href="/" className="hover:text-gray-300">Home</Link></li>
                 <li><Link href="/about" className="hover:text-gray-300">About</Link></li>
                 <li><Link href="/appliances" className="hover:text-gray-300">Appliances</Link></li>
+                <li><Link href="/create" className="hover:text-gray-300">Create</Link></li>
             </ul>
         </nav>
     )
