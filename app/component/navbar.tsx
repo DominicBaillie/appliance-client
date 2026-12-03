@@ -7,7 +7,8 @@ export default function Navbar(){
            <ul className="flex flex-col md:flex-row md:space-x-4">
                <li><Link href="/" className="hover:text-gray-300">Home</Link></li>
                <li><Link href="/about" className="hover:text-gray-300">About</Link></li>
-               <li><Link href="/exercises" className="hover:text-gray-300">Appliances</Link></li>
+               <li><Link href="/appliances" className="hover:text-gray-300">Appliances</Link></li>
+               <li><Link href="/create" className="hover:text-gray-300">Create</Link></li>
            </ul>
        </nav>
     )
