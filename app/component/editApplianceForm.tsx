@@ -1,5 +1,4 @@
 'use client';
-
 import { Appliance } from "@/app/types/appliance";
 import { useForm } from "react-hook-form";
 
@@ -15,7 +14,6 @@ type Props = {
 }
 
 export default function EditExerciseForm({ id, appliance }: Props) {
-    // set up react-hook-form, populating default values from exercise prop passed from parent page
     const { register, handleSubmit, formState: { errors, isSubmitSuccessful }} = useForm<FormData>({
         defaultValues: {
             name: appliance.name,

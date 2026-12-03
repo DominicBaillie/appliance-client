@@ -1,21 +1,21 @@
 'use client';
 
-import { Exercise } from "@/app/types/exercise";
+import { Appliance } from "@/app/types/appliance";
 import { useForm,  Controller } from "react-hook-form";
 
 interface FormData {
     name: string;
-    intensity: string;
-    duration: number;
+    brand: string;
+    id: number;
 }
 
-export default function CreateExercise() {
+export default function CreateAppliance() {
     // set up react-hook-form
     const { register, handleSubmit, formState: { errors, isSubmitSuccessful }} = useForm<FormData>({
         defaultValues: {
             name: '',
-            intensity: '',
-            duration: 0
+            brand: '',
+            id: 0
         }
     });
 
@@ -25,8 +25,8 @@ export default function CreateExercise() {
         try {
             const payload = {
                 name: data.name,
-                intensity: data.intensity,
-                duration: data. duration
+                brand: data.brand,
+                id: data. id
             };
             const apiDomain: string = process.env.NEXT_PUBLIC_API_DOMAIN!;
             const res: Response = await fetch(`${apiDomain}/exercises`, {
@@ -42,23 +42,23 @@ export default function CreateExercise() {
 
     return (
         <main>
-            <h1>Exercise Details</h1>
-            {isSubmitSuccessful && <p className="success">Exercise Created</p>}
+            <h1>Appliance Details</h1>
+            {isSubmitSuccessful && <p className="success">Appliance Created</p>}
             <form onSubmit={handleSubmit(onSubmit)}>
+                <fieldset>
+                    <label htmlFor="id">ID:</label>
+                    <input type="number" min="1" {...register("id", { required: "ID is required" })} />
+                    {errors.id && <span className="error">{errors.id.message}</span>}
+                </fieldset>
                 <fieldset>
                     <label htmlFor="name">Name:</label>
                     <input {...register("name", { required: "Name is required" })} />
                     {errors.name && <span className="error">{errors.name.message}</span>}
                 </fieldset>
                 <fieldset>
-                    <label htmlFor="intensity">Intensity:</label>
-                    <input {...register("intensity", { required: "Intensity is required" })} />
-                    {errors.intensity && <span className="error">{errors.intensity.message}</span>}
-                </fieldset>
-                <fieldset>
-                    <label htmlFor="duration">Duration:</label>
-                    <input type="number" min="1" {...register("duration", { required: "Duration is required" })} />
-                    {errors.duration && <span className="error">{errors.duration.message}</span>}
+                    <label htmlFor="brand">Brand:</label>
+                    <input {...register("brand", { required: "Brand is required" })} />
+                    {errors.brand && <span className="error">{errors.brand.message}</span>}
                 </fieldset>
                 <button>Save</button>
             </form>
