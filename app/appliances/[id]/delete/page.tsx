@@ -9,16 +9,13 @@ type Props = {
 };
 
 export default function DeleteExerciseButton({ id }: Props) {
-    const NEXT_PUBLIC_API_DOMAIN = 'https://appliance-client.onrender.com/';
     const router = useRouter();
 
     async function handleDelete() {
         if (!window.confirm("Confirm Delete")) {
             return;
         }
-
-        const apiDomain = process.env.NEXT_PUBLIC_API_DOMAIN;
-
+        const apiDomain: string = 'https://appliance-client.onrender.com/'
         try {
             const res = await fetch(`${apiDomain}/appliances/${id}`, {
                 method: 'DELETE',
