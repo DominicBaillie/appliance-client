@@ -2,6 +2,8 @@ import { Appliance } from "@/app/types/appliance";
 import EditDeleteButtons from "../component/editDeleteButtons";
 import Link from "next/link";
 
+export const instant = false;
+
 export default async function Appliances() {
     const response: Response = await fetch('https://applianceserver.onrender.com/api/v1/appliances/', {
         cache: "no-store"
