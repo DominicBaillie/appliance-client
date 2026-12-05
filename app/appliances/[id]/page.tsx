@@ -3,10 +3,7 @@ import { Appliance } from "@/app/types/appliance";
 export default async function ApplianceDetails({ params }: { params: { id: string }}) {
     const { id } = await params;
     const apiDomain: string = 'localhost:4000/api/v1/appliances/';
-    const res: Response = await fetch(`localhost:4000/api/v1/appliances/${id}`,
-        {
-            cache: 'no-store'
-        });    
+    const res: Response = await fetch(`localhost:4000/api/v1/appliances/${id}`);    
     const appliance: Appliance = await res.json();
 
     if (!res.ok) {

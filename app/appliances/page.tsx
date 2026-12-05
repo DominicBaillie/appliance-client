@@ -3,8 +3,10 @@ import EditDeleteButtons from "../component/editDeleteButtons";
 import Link from "next/link";
 
 export default async function Appliances() {
-    "use cache";
-    const response: Response = await fetch('https://applianceserver.onrender.com/api/v1/appliances/');
+    "no cache";
+    const response: Response = await fetch('https://applianceserver.onrender.com/api/v1/appliances/', {
+        cache: "no-store"
+    });
     const appliances: Appliance[] = await response.json();
 
     return (

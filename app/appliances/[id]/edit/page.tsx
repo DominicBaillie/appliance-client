@@ -9,11 +9,7 @@ type Props = {
 export default async function EditAppliancePage({ params }: { params: { id: string }}) {
     const { id } = await params;
     const apiDomain: string = 'localhost:4000/api/v1/appliances/'
-    const res: Response = await fetch(`localhost:4000/api/v1/appliances/${id}`,
-        {
-            cache: 'no-store'
-        }
-    );
+    const res: Response = await fetch(`localhost:4000/api/v1/appliances/${id}`);
     if (!res.ok) {
         return (<h1>Could not load Appliance</h1>);
     }
