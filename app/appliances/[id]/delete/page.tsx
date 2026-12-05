@@ -15,9 +15,9 @@ export default function DeleteExerciseButton({ id }: Props) {
         if (!window.confirm("Confirm Delete")) {
             return;
         }
-        const apiDomain: string = 'localhost:4000/api/v1/appliances/'
+        const apiDomain: string = 'http://localhost:4000/api/v1/appliances/'
         try {
-            const res: Response = await fetch(`localhost:4000/api/v1/appliances/${id}`, {
+            const res: Response = await fetch(`http://localhost:4000/api/v1/appliances/${id}`, {
                 method: 'DELETE',
                 headers: {
                     'Content-Type': 'application/json'
