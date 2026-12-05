@@ -15,7 +15,6 @@ export default function DeleteExerciseButton({ id }: Props) {
         if (!window.confirm("Confirm Delete")) {
             return;
         }
-        const apiDomain: string = 'https://appliance-client.onrender.com'
         try {
             const res: Response = await fetch(`https://applianceserver.onrender.com/api/v1/appliances/${id}`, {
                 method: 'DELETE',
