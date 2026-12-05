@@ -22,8 +22,8 @@ export default function EditExerciseForm({ id, appliance }: Props) {
         }
     });
 
-    const onSubmit = async (data:FormData) => {
-
+    
+    const onSubmit = async (data: FormData) => {
         try {
             const payload = {
                 name: data.name,
@@ -31,41 +31,30 @@ export default function EditExerciseForm({ id, appliance }: Props) {
                 applianceID: data.id
             };
 
-            const res: Response = await fetch(`https://applianceserver.onrender.com/api/v1/appliances/${id}`, {
-                method: 'PUT',
-                headers: { 'Content-Type': 'application/json' },
-                body: JSON.stringify(payload)
-            });
+            const res = await fetch(`https://applianceserver.onrender.com/api/v1/appliances/${id}`,
+                {
+                    method: 'PUT',
+                    headers: {
+                        'Content-Type': 'application/json'
+                    },
+                    body: JSON.stringify(payload)
+                }
+            );
 
-            const apiResponse = await res.json();
-            console.log(apiResponse);
-        }
-        catch (error: unknown) {
-            console.log(error);
-        }
-    }
+            console.log(res.status);
 
-    return (
-        <>
-            {isSubmitSuccessful && <p className="success">Appliance Updated</p>}
-            <form onSubmit={handleSubmit(onSubmit)}>
-                <fieldset>
-                    <label htmlFor="name">Name:</label>
-                    <input {...register("name", { required: "Name is required" })} />
-                    {errors.name && <span className="error">{errors.name.message}</span>}
-                </fieldset>
-                <fieldset>
-                    <label htmlFor="brand">Brand:</label>
-                    <input {...register("brand", { required: "Brand is required" })} />
-                    {errors.brand && <span className="error">{errors.brand.message}</span>}
-                </fieldset>
-                <fieldset>
-                    <label htmlFor="id">ID:</label>
-                    <input type="number" min="1" {...register("id", { required: "ID is required" })} />
-                    {errors.id && <span className="error">{errors.id.message}</span>}
-                </fieldset>
-                <button>Save</button>
-            </form>
-        </>
-    );
+            if (!res.ok) {
+                throw new Error(`Update failed: ${res.status}`);
+            }
+
+            console.log('Appliance Successfully Updated');
+
+        } catch (error) {
+            console.error(error);
+            throw error;
+        }
+    };
+
 };
+
+
