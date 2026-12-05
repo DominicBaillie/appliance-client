@@ -2,8 +2,8 @@ export const instant = false;  // don't try pre-rendering
 import { Appliance } from "@/app/types/appliance";
 export default async function ApplianceDetails({ params }: { params: { id: string }}) {
     const { id } = await params;
-    const apiDomain: string = 'http://localhost:4000/api/v1/appliances/';
-    const res: Response = await fetch(`http://localhost:4000/api/v1/appliances/${id}`);    
+    const apiDomain: string = 'https://applianceserver.onrender.com';
+    const res: Response = await fetch(`https://applianceserver.onrender.com/api/v1/appliances/${id}`);
     const appliance: Appliance = await res.json();
 
     if (!res.ok) {
