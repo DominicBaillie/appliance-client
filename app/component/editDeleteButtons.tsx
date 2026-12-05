@@ -12,7 +12,7 @@ export function DeleteApplianceButton({ id }: Props) {
             return;
         }
         try {
-            const res: Response = await fetch(`https://applianceserver.onrender.com/api/v1/appliances/${id}`, {
+            await fetch(`https://applianceserver.onrender.com/api/v1/appliances/${id}`, {
                 method: 'DELETE',
                 headers: {
                     'Content-Type': 'application/json'
@@ -23,13 +23,17 @@ export function DeleteApplianceButton({ id }: Props) {
             console.log(error);
         }
     }
+
+    return (
+        <button className="deleteButton" type="button"onClick={handleDelete}>Delete</button>
+    );
 }
 export default function EditDeleteButtons({ id }: Props) {
     return (
         <>
             <Link href={`/appliances/${id}/edit`} className="button">Edit</Link>
             {/* <Link href={`/appliances/${id}/delete`} className="deleteButton">Delete</Link> */}
-            <button className="deleteButton" type="button" onClick={() => DeleteApplianceButton({ id })}/>
+            <DeleteApplianceButton id={id} />
         </>
     );
 }
