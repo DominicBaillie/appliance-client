@@ -9,6 +9,8 @@ export default async function Appliances() {
         cache: "no-store"
     });
     const appliances: Appliance[] = await response.json();
+    appliances.sort((a, b) => Number(a.applianceID) - Number(b.applianceID)
+);
 
     return (
         <main>
@@ -17,6 +19,7 @@ export default async function Appliances() {
                 {appliances.map((appliance) => (
                     <li key={appliance.applianceID} className="card">
                         <Link href={`appliances/${appliance.applianceID}`}>
+                            <p>ID: {appliance.applianceID}</p>
                             <h2>{appliance.name}</h2>
                             <p>Brand: {appliance.brand}</p>
                             <p>Date: {new Date(appliance.date).toLocaleDateString()}</p>

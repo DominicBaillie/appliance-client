@@ -40,16 +40,13 @@ const onSubmit = async (data: FormData) => {
                     body: JSON.stringify(payload)
                 }
             );
-
             console.log(res.status);
-
             if (!res.ok) {
                 throw new Error(`Update Failed: ${res.status}`);
             }
-
             console.log('Appliance Successfully Updated');
-
-        } catch (error) {
+        } 
+        catch (error) {
             console.error(error);
             throw error;
         }
