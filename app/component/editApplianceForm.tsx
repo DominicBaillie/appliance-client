@@ -31,8 +31,6 @@ export default function EditExerciseForm({ id, appliance }: Props) {
                 applianceID: data.id
             };
 
-            const apiDomain: string = `https://applianceserver.onrender.com/api/v1/appliances/`;
-
             const res: Response = await fetch(`https://applianceserver.onrender.com/api/v1/appliances/${id}`, {
                 method: 'PUT',
                 headers: { 'Content-Type': 'application/json' },
