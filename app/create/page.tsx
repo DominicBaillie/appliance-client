@@ -6,7 +6,7 @@ import { useForm,  Controller } from "react-hook-form";
 interface FormData {
     name: string;
     brand: string;
-    id: number;
+    applianceID: number;
 }
 
 export default function CreateAppliance() {
@@ -15,7 +15,7 @@ export default function CreateAppliance() {
         defaultValues: {
             name: '',
             brand: '',
-            id: 0
+            applianceID: 0
         }
     });
 
@@ -26,10 +26,10 @@ export default function CreateAppliance() {
             const payload = {
                 name: data.name,
                 brand: data.brand,
-                id: data. id
+                applianceID: data.applianceID
             };
             const apiDomain: string = 'https://applianceserver.onrender.com/api/v1';
-            const res: Response = await fetch(`${apiDomain}/appliances`, {
+            const res: Response = await fetch(`${apiDomain}/appliances/`, {
                 method: 'POST',
                 headers: {'Content-Type': 'application/json'},
                 body: JSON.stringify(payload)
@@ -46,9 +46,9 @@ export default function CreateAppliance() {
             {isSubmitSuccessful && <p className="success">Appliance Created</p>}
             <form onSubmit={handleSubmit(onSubmit)}>
                 <fieldset>
-                    <label htmlFor="id">ID:</label>
-                    <input type="number" min="1" {...register("id", { required: "ID is required" })} />
-                    {errors.id && <span className="error">{errors.id.message}</span>}
+                    <label htmlFor="applianceID">ID:</label>
+                    <input id="applianceID" type="number" min="1" {...register("applianceID", { required: "ID is required" })} />
+                    {errors.applianceID && <span className="error">{errors.applianceID.message}</span>}
                 </fieldset>
                 <fieldset>
                     <label htmlFor="name">Name:</label>
