@@ -52,6 +52,7 @@ export default function CreateAppliance() {
         }
         catch (error: unknown){
             console.log(error);
+            throw new Error("Create Failed");
         }
     }
 
