@@ -8,6 +8,7 @@ interface FormData {
     name: string;
     brand: string;
     applianceID: number;
+    desc: string;
     details: APDetails;
 }
 
@@ -18,6 +19,7 @@ export default function CreateAppliance() {
             name: '',
             brand: '',
             applianceID: 0,
+            desc: '',
             details: {
                 weight: 0,
                 height: 0,
@@ -36,6 +38,7 @@ export default function CreateAppliance() {
                 name: data.name,
                 brand: data.brand,
                 applianceID: data.applianceID,
+                desc: data.desc,
                 details: data.details
             };
             const apiDomain: string = 'https://applianceserver.onrender.com/api/v1';
@@ -71,19 +74,24 @@ export default function CreateAppliance() {
                     {errors.brand && <span className="error">{errors.brand.message}</span>}
                 </fieldset>
                 <fieldset>
-                    <label htmlFor="weight">Weight:</label>
+                    <label htmlFor="desc">Description:</label>
+                    <input {...register("desc")} />
+                </fieldset>
+                <h2>Details</h2>
+                <fieldset>
+                    <label htmlFor="weight">Weight (lb):</label>
                     <input type="number" step="0.01" {...register("details.weight")} />
                 </fieldset>
                 <fieldset>
-                    <label htmlFor="height">Height:</label>
+                    <label htmlFor="height">Height (cm):</label>
                     <input type="number" step="0.01" {...register("details.height")} />
                 </fieldset>
                 <fieldset>
-                    <label htmlFor="width">Width:</label>
+                    <label htmlFor="width">Width (cm):</label>
                     <input type="number" step="0.01" {...register("details.width")} />
                 </fieldset>
                 <fieldset>
-                    <label htmlFor="cost">Cost:</label>
+                    <label htmlFor="cost">Cost ($):</label>
                     <input type="number" step="0.01" {...register("details.cost")} />
                 </fieldset>
                 <fieldset>
