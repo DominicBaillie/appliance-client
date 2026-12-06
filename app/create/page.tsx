@@ -11,7 +11,6 @@ interface FormData {
     desc: string;
     details: APDetails;
 }
-
 export default function CreateAppliance() {
     // set up react-hook-form
     const { register, handleSubmit, formState: { errors, isSubmitSuccessful }} = useForm<FormData>({
@@ -48,11 +47,14 @@ export default function CreateAppliance() {
                 method: 'POST',
                 headers: {'Content-Type': 'application/json'},
                 body: JSON.stringify(payload)
-        });
-        }
-        catch (error: unknown){
+            });
+            if (!res.ok) {
+                throw new Error(`Failed to Create: ${res.status}`);
+            }
+        } catch (error: unknown) {
             console.log(error);
-            throw new Error("Create Failed");
+            setSubmitError("Failed to create appliance");
+            throw error;
         }
     }
 
@@ -106,3 +108,7 @@ export default function CreateAppliance() {
         </main>
     );
 };
+
+function setSubmitError(arg0: string) {
+    throw new Error("Function not implemented.");
+}
