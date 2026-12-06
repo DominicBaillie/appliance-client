@@ -15,7 +15,7 @@
 @media (prefers-color-scheme: dark) {
   :root {
     --background: #0a0a0a;
-    --foreground: #dbfcf9;
+    --foreground: #f3c6ec;
   }
 }
 
@@ -26,6 +26,7 @@ body {
 }
 
 main {
+  font-family:'Lucida Sans', 'Lucida Sans Regular', 'Lucida Grande', 'Lucida Sans Unicode', Geneva, Verdana, sans-serif;
   margin: 30px;
   padding: 10px;
 }
@@ -53,7 +54,7 @@ h3 {
 }
 
 .button {
-  background-color: #3b9cf6;
+  background-color: #3bd7f6;
   color: #ffffff;
   font-weight: 700;
   border-radius: 0.25rem;

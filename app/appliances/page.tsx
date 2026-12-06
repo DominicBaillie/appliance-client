@@ -1,4 +1,5 @@
 import { Appliance } from "@/app/types/appliance";
+import { APDetails } from "@/app/types/appliance";
 import EditDeleteButtons from "../component/editDeleteButtons";
 import Link from "next/link";
 
@@ -24,6 +25,8 @@ export default async function Appliances() {
                             <p>Brand: {appliance.brand}</p>
                             <p>Date: {new Date(appliance.date).toLocaleDateString()}</p>
                             <p>Serial: {appliance._id}</p>
+                            <p>Cost: ${appliance.details[0].cost.toFixed(2)}</p>
+                            <p>Condition: {appliance.details[0].condition}</p>
                         </Link>
                         <EditDeleteButtons id={appliance.applianceID} />
                     </li>

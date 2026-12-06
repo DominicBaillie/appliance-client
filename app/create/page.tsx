@@ -1,12 +1,14 @@
 'use client';
 
 import { Appliance } from "@/app/types/appliance";
+import { APDetails } from "@/app/types/appliance";
 import { useForm,  Controller } from "react-hook-form";
 
 interface FormData {
     name: string;
     brand: string;
     applianceID: number;
+    details: APDetails;
 }
 
 export default function CreateAppliance() {
@@ -15,7 +17,14 @@ export default function CreateAppliance() {
         defaultValues: {
             name: '',
             brand: '',
-            applianceID: 0
+            applianceID: 0,
+            details: {
+                weight: 0,
+                height: 0,
+                width: 0,
+                cost: 0,
+                condition: ''
+            }
         }
     });
 
@@ -26,7 +35,8 @@ export default function CreateAppliance() {
             const payload = {
                 name: data.name,
                 brand: data.brand,
-                applianceID: data.applianceID
+                applianceID: data.applianceID,
+                details: data.details
             };
             const apiDomain: string = 'https://applianceserver.onrender.com/api/v1';
             const res: Response = await fetch(`${apiDomain}/appliances/`, {
@@ -59,6 +69,26 @@ export default function CreateAppliance() {
                     <label htmlFor="brand">Brand:</label>
                     <input {...register("brand", { required: "Brand is required" })} />
                     {errors.brand && <span className="error">{errors.brand.message}</span>}
+                </fieldset>
+                <fieldset>
+                    <label htmlFor="weight">Weight:</label>
+                    <input type="number" step="0.01" {...register("details.weight")} />
+                </fieldset>
+                <fieldset>
+                    <label htmlFor="height">Height:</label>
+                    <input type="number" step="0.01" {...register("details.height")} />
+                </fieldset>
+                <fieldset>
+                    <label htmlFor="width">Width:</label>
+                    <input type="number" step="0.01" {...register("details.width")} />
+                </fieldset>
+                <fieldset>
+                    <label htmlFor="cost">Cost:</label>
+                    <input type="number" step="0.01" {...register("details.cost")} />
+                </fieldset>
+                <fieldset>
+                    <label htmlFor="condition">Condition:</label>
+                    <input {...register("details.condition")} />
                 </fieldset>
                 <button>Save</button>
             </form>
