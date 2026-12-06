@@ -39,7 +39,9 @@ export default function CreateAppliance() {
                 brand: data.brand,
                 applianceID: data.applianceID,
                 desc: data.desc,
-                details: data.details
+                details: { ...data.details,
+                    condition: data.details.condition.toLocaleLowerCase()
+                }
             };
             const apiDomain: string = 'https://applianceserver.onrender.com/api/v1';
             const res: Response = await fetch(`${apiDomain}/appliances/`, {
