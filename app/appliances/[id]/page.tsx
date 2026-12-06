@@ -23,12 +23,16 @@ export default async function ApplianceDetails({ params }: { params: { id: strin
             <h3>Brand: {appliance.brand}</h3>
             <h3>{new Date(appliance.date).toLocaleDateString()}</h3>
             <h4>Serial: {appliance._id}</h4>
-            <h4>Description: {appliance.desc}</h4>
-            <h4>Weight: {appliance.details[0].weight.toFixed(2)}</h4>
-            <h4>Height: {appliance.details[0].height.toFixed(2)}</h4>
-            <h4>Width: {appliance.details[0].width.toFixed(2)}</h4>
-            <h4>Cost: ${appliance.details[0].cost.toFixed(2)}</h4>
-            <h4>Condition: {appliance.details[0].condition}</h4>
+            {appliance.desc && <h4>Description: {appliance.desc}</h4>}
+            {appliance.details && (
+                <>
+                    <h4>Weight: {appliance.details[0].weight.toFixed(2)}</h4>
+                    <h4>Height: {appliance.details[0].height.toFixed(2)}</h4>
+                    <h4>Width: {appliance.details[0].width.toFixed(2)}</h4>
+                    <h4>Cost: ${appliance.details[0].cost.toFixed(2)}</h4>
+                    <h4>Condition: {appliance.details[0].condition}</h4>
+                </>
+            )}
         </main>
     );
 };
